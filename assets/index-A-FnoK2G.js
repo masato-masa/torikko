@@ -68,7 +68,6 @@
         <div class="home">
           <div class="home-art">${_e()}</div>
           <h1 class="home-title">とりっこ</h1>
-          <p class="home-sub">はしっこをとって、CPU にかとう</p>
           <div class="home-buttons">
             <button class="home-btn primary resume-btn" type="button">${c>0?"続きから":"始める"}</button>
             <button class="home-btn select-btn" type="button">ステージを選ぶ</button>
