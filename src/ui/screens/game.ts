@@ -38,7 +38,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     <div class="app app-game game-screen">
       <header class="header">
         <div class="header-row">
-          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="もどる">${iconBack()}</button></div>
+          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="戻る">${iconBack()}</button></div>
           <h1 class="title">${level.id}</h1>
           <div class="header-actions">
             <button class="icon-btn help-btn" type="button" aria-label="遊びかた">${iconHelp()}</button>
@@ -57,8 +57,8 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         </div>
       </div>
       <footer class="footer">
-        <button class="tool undo-btn" type="button" aria-label="もどす" disabled>${iconUndo()}</button>
-        <button class="tool retry-btn" type="button" aria-label="やりなおし">${iconReset()}</button>
+        <button class="tool undo-btn" type="button" aria-label="戻す" disabled>${iconUndo()}</button>
+        <button class="tool retry-btn" type="button" aria-label="やり直し">${iconReset()}</button>
         <button class="tool hint-btn" type="button" aria-label="ヒント">${iconHint()}</button>
       </footer>
       <div class="overlay game-message" hidden>
@@ -67,8 +67,8 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
           <div class="stars"></div>
           <p class="message-moves"></p>
           <div class="message-buttons">
-            <button class="sheet-btn next-btn" type="button">つぎへ</button>
-            <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
+            <button class="sheet-btn next-btn" type="button">次へ</button>
+            <button class="sheet-btn quiet again-btn" type="button">もう一度</button>
             <button class="sheet-btn quiet select-btn" type="button">ステージせんたく</button>
           </div>
         </div>
@@ -85,7 +85,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const tileEls = Array.from(boardEl.querySelectorAll<HTMLElement>('.tile'));
   if (!next) q('.next-btn').setAttribute('hidden', '');
   if (!settings.seenTip()) {
-    toastEl.textContent = '上を タップ＝上を とる ／ 下を タップ＝下を とる';
+    toastEl.textContent = '上をタップ＝上をとる ／ 下をタップ＝下をとる';
     toastEl.hidden = false;
     toastTimer = window.setTimeout(() => (toastEl.hidden = true), 5000);
   }
@@ -142,7 +142,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
             ? easy
               ? `${score}。やさしいモードは ★2 まで`
               : `${score} ・ あと ${level.best - margin} 点で ★3`
-            : `${state.score[0]} 対 ${state.score[1]}。はしの えらびかたを かえてみよう`;
+            : `${state.score[0]} 対 ${state.score[1]}。はしのえらびかたを変えてみよう`;
       q('.next-btn').toggleAttribute('hidden', stars === 0 || !next);
       if (stars > 0) {
         deps.store.record(level.id, stars as 2 | 3, margin);
@@ -220,7 +220,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     const [up, down] = sideValues(state);
     const i = side === 0 ? state.l : state.r;
     tileEls[i]!.classList.add('hint');
-    toast(state.l === state.r ? 'さいごの 1 まい' : `${side === 0 ? '上' : '下'}を とると、さいごの さが ${sign(Math.max(up, down))}`);
+    toast(state.l === state.r ? '最後の 1 まい' : `${side === 0 ? '上' : '下'}をとると、最後のさが ${sign(Math.max(up, down))}`);
     hintTimer = window.setTimeout(clearHint, 3000);
   };
 
