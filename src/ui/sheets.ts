@@ -25,14 +25,8 @@ function openSheet(body: string, wire?: (root: HTMLElement, close: () => void) =
 
 export function openHelpSheet(): void {
   openSheet(
-    `<h2 class="sheet-title">遊びかた</h2>
-     <ul class="help-list">
-       <li>カードが 1 列に ならぶ。あなたと CPU が かわりばんこに、上か 下の「はしっこ」を 1 まい とる。</li>
-       <li>盤の 上半分を タップ = 上を とる。下半分を タップ = 下を とる。</li>
-       <li>とった カードの 数字が 点数。ぜんぶ とって、CPU より 多ければ かち。</li>
-       <li>マイナスの カードは とると 減る。でも 端に あれば、いつか だれかが とらされる。</li>
-       <li>CPU は いつも いちばん いい 手を えらぶ。さいぜんの さを だせたら ★3。</li>
-     </ul>
+    `<h2 class="sheet-title">遊び方</h2>
+     <ul class="help-list" style="list-style:none;padding-left:0"><li>1列のカードを、あなたとCPUが交互に端から1枚ずつ取ります。合計点が多い方の勝ちです。</li></ul>
      <button class="sheet-btn sheet-close" type="button">とじる</button>`,
   );
 }
